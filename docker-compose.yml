@@ -1,0 +1,22 @@
+name: jusnity-type-permission-lab
+
+services:
+  hub:
+    build: ./app
+    environment:
+      LAB_OPERATOR_TOKEN: ${LAB_OPERATOR_TOKEN:-lab-operator-demo-token}
+      # 部品の更新で増えた型を模したもの（系列:名前 をカンマ区切り）。どれも無害な目印の型
+      LAB_EXTRA_PARTS: ${LAB_EXTRA_PARTS:-problem:late_problem}
+      DB_PATH: /data/hub.db
+      PUBLIC_DIR: /srv/public
+      # 欠陥（層4）：エラー報告を、だれでも読める公開領域の中に保存している
+      REPORT_DIR: /srv/public/reports
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    ports:
+      - "127.0.0.1:${LAB_PORT:-50820}:8000"
+    volumes:
+      - hub-data:/data
+
+volumes:
+  hub-data: {}
